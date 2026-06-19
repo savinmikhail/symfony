@@ -50,7 +50,7 @@ class User implements SymfonyUserInterface, UserInterface
             return $default;
         }
 
-        if (! array_key_exists($name, $this->data['app_metadata'])) {
+        if (! array_key_exists(key: $name, array: $this->data['app_metadata'])) {
             return $default;
         }
 
@@ -76,7 +76,7 @@ class User implements SymfonyUserInterface, UserInterface
             return null;
         }
 
-        return new DateTimeImmutable($createdAt);
+        return new DateTimeImmutable(datetime: $createdAt);
     }
 
     public function getCustomData(string $key): mixed
@@ -161,7 +161,7 @@ class User implements SymfonyUserInterface, UserInterface
             return null;
         }
 
-        return new DateTimeImmutable($lastLoginAt);
+        return new DateTimeImmutable(datetime: $lastLoginAt);
     }
 
     public function getLastPasswordResetAt(): ?DateTimeInterface
@@ -172,14 +172,14 @@ class User implements SymfonyUserInterface, UserInterface
             return null;
         }
 
-        return new DateTimeImmutable($lastPasswordResetAt);
+        return new DateTimeImmutable(datetime: $lastPasswordResetAt);
     }
 
     public function getLoginsCount(): int
     {
         $loginsCount = $this->data['logins_count'] ?? 0;
 
-        if (! is_int($loginsCount)) {
+        if (! is_int(value: $loginsCount)) {
             return 0;
         }
 
@@ -254,17 +254,17 @@ class User implements SymfonyUserInterface, UserInterface
         $scopes = $this->data['scope'] ?? [];
 
         if (is_string($scopes)) {
-            $scopes = explode(' ', $scopes);
+            $scopes = explode(separator: ' ', string: $scopes);
         }
 
         foreach ($roles as $role) {
-            $response[] = str_replace([':', '-'], '_', strtoupper($role));
+            $response[] = str_replace(search: [':', '-'], replace: '_', subject: strtoupper(string: $role));
         }
 
         if (is_array($permissions)) {
             foreach ($permissions as $permission) {
                 if (is_string($permission)) {
-                    $response[] = 'ROLE_' . str_replace([':', '-'], '_', strtoupper($permission));
+                    $response[] = 'ROLE_' . str_replace(search: [':', '-'], replace: '_', subject: strtoupper(string: $permission));
                 }
             }
         }
@@ -272,7 +272,7 @@ class User implements SymfonyUserInterface, UserInterface
         if (is_array($scopes)) {
             foreach ($scopes as $scope) {
                 if (is_string($scope)) {
-                    $response[] = 'ROLE_' . str_replace([':', '-'], '_', strtoupper($scope));
+                    $response[] = 'ROLE_' . str_replace(search: [':', '-'], replace: '_', subject: strtoupper(string: $scope));
                 }
             }
         }
@@ -281,7 +281,7 @@ class User implements SymfonyUserInterface, UserInterface
             $response[] = $using;
         }
 
-        return array_unique(array_values($response));
+        return array_unique(array: array_values(array: $response));
     }
 
     public function getUpdatedAt(): ?DateTimeImmutable
@@ -292,7 +292,7 @@ class User implements SymfonyUserInterface, UserInterface
             return null;
         }
 
-        return new DateTimeImmutable($updatedAt);
+        return new DateTimeImmutable(datetime: $updatedAt);
     }
 
     public function getUserIdentifier(): string
@@ -318,7 +318,7 @@ class User implements SymfonyUserInterface, UserInterface
             return $default;
         }
 
-        if (! array_key_exists($name, $this->data['user_metadata'])) {
+        if (! array_key_exists(key: $name, array: $this->data['user_metadata'])) {
             return $default;
         }
 
@@ -340,7 +340,7 @@ class User implements SymfonyUserInterface, UserInterface
     {
         $blocked = $this->data['blocked'] ?? null;
 
-        if (! is_bool($blocked)) {
+        if (! is_bool(value: $blocked)) {
             return null;
         }
 
@@ -349,6 +349,6 @@ class User implements SymfonyUserInterface, UserInterface
 
     public function isEmailVerified(): bool
     {
-        return filter_var($this->data['email_verified'], FILTER_VALIDATE_BOOLEAN);
+        return filter_var(value: $this->data['email_verified'], filter: FILTER_VALIDATE_BOOLEAN);
     }
 }

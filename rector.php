@@ -209,12 +209,30 @@ use Rector\TypeDeclaration\Rector\Property\{TypedPropertyFromAssignsRector,
     TypedPropertyFromStrictConstructorRector,
     TypedPropertyFromStrictSetUpRector,
     VarAnnotationIncorrectNullableRector};
+use SavinMikhail\AddNamedArgumentsRector\AddNamedArgumentsRector;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->paths([
         __DIR__ . '/config',
         __DIR__ . '/src',
     ]);
+
+    $rectorConfig->ruleWithConfiguration(
+        AddNamedArgumentsRector::class,
+        [
+            AddNamedArgumentsRector::SKIP_CALLS => [
+                'is_array',
+                'is_string',
+                'trim',
+                'stripos',
+                'substr',
+                'json_encode',
+                'json_decode',
+                'sprintf',
+                'is_subclass_of',
+            ],
+        ]
+    );
 
     $rectorConfig->ruleWithConfiguration(
         RenameFunctionRector::class,

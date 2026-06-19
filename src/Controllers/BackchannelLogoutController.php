@@ -28,28 +28,28 @@ final class BackchannelLogoutController extends AbstractController implements Au
     public function handle(Request $request): Response
     {
         if ('POST' !== $request->getMethod()) {
-            return new Response('', Response::HTTP_METHOD_NOT_ALLOWED);
+            return new Response(status: Response::HTTP_METHOD_NOT_ALLOWED);
         }
 
-        $logoutToken = $request->request->get('logout_token');
+        $logoutToken = $request->request->get(key: 'logout_token');
 
         if (! is_string($logoutToken)) {
-            return new Response('', Response::HTTP_BAD_REQUEST);
+            return new Response(status: Response::HTTP_BAD_REQUEST);
         }
 
         $logoutToken = trim($logoutToken);
 
         if ('' === $logoutToken) {
-            return new Response('', Response::HTTP_BAD_REQUEST);
+            return new Response(status: Response::HTTP_BAD_REQUEST);
         }
 
         try {
-            $this->getSdk()->handleBackchannelLogout($logoutToken);
+            $this->getSdk()->handleBackchannelLogout(logoutToken: $logoutToken);
         } catch (Throwable $throwable) {
-            return new Response($throwable->getMessage(), Response::HTTP_BAD_REQUEST);
+            return new Response(content: $throwable->getMessage(), status: Response::HTTP_BAD_REQUEST);
         }
 
-        return new Response('', Response::HTTP_OK);
+        return new Response(status: Response::HTTP_OK);
     }
 
     private function getSdk(): Auth0

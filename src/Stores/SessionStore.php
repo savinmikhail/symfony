@@ -31,10 +31,10 @@ final class SessionStore implements StoreInterface
     ) {
         if (! is_string($namespace)) {
             $this->logger->error('SessionStore: $namespace must be a string, {type} given.', [
-                'type' => gettype($namespace),
+                'type' => gettype(value: $namespace),
             ]);
 
-            throw new InvalidArgumentException('$namespace must be a string.');
+            throw new InvalidArgumentException(message: '$namespace must be a string.');
         }
     }
 
